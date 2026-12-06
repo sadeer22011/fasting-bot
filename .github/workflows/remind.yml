@@ -1,7 +1,7 @@
 name: fasting-reminder
 on:
   schedule:
-    - cron: "0 19 * * *"   # 19:00 UTC = 10:00 PM Riyadh time
+    - cron: "17 19 * * *" # 19:00 UTC = 10:00 PM Riyadh time
   workflow_dispatch:
 jobs:
   send:
