@@ -14,7 +14,7 @@ if tomorrow.weekday() == 3:
 if h.day in (13, 14, 15) and not (h.month == 12 and h.day == 13):
     reasons.append("الأيام البيض")
 
-if True:
+if reasons:
     msg = f"🌙 تذكير: غداً يوم صيام ({' + '.join(reasons)}). انوِ الصيام ولا تنسَ السحور!"
     url = f"{os.environ['GREEN_URL']}/waInstance{os.environ['GREEN_ID']}/sendMessage/{os.environ['GREEN_TOKEN']}"
     r = requests.post(
