@@ -1,0 +1,20 @@
+name: fasting-reminder
+on:
+  schedule:
+    - cron: "0 19 * * *"   # 19:00 UTC = 10:00 PM Riyadh time
+  workflow_dispatch:
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests hijri-converter
+      - run: python remind.py
+        env:
+          GREEN_URL: ${{ secrets.GREEN_URL }}
+          GREEN_ID: ${{ secrets.GREEN_ID }}
+          GREEN_TOKEN: ${{ secrets.GREEN_TOKEN }}
+          GROUP_ID: ${{ secrets.GROUP_ID }}
